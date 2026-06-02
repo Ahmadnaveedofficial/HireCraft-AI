@@ -1,0 +1,438 @@
+//auth.form.scss
+// ── Color Tokens (same as home.scss & interview.scss) ──
+$bg-page:      #12151c;
+$bg-wrapper:   #1a1d2b;
+$bg-panel:     #222635;
+$bg-inset:     #191c27;
+$border:       #2e3245;
+$accent-red:   #e8474c;
+$accent-blue:  #5b7fc4;
+$text-primary: #d0d3de;
+$text-muted:   #9095a8;
+$text-faint:   #555a6e;
+$text-dimmer:  #464b5e;
+
+// ── Loading state ─────────────────────────────────────
+.login-state {
+  width: 100%;
+  min-height: 100vh;
+  background: $bg-page;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-family: system-ui, sans-serif;
+
+  &__icon {
+    width: 36px;
+    height: 36px;
+    stroke: $text-faint;
+    animation: spin 1.2s linear infinite;
+  }
+
+  &__text {
+    font-size: 13px;
+    color: $text-muted;
+  }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+// ── Root layout ───────────────────────────────────────
+.login {
+  width: 100%;
+  min-height: 100vh;
+  background: $bg-page;
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  position: relative;
+  overflow: hidden;
+
+  // ── Floating dots canvas ──────────────────────────
+  &__dots {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  // ── Left panel ────────────────────────────────────
+  &__left {
+    padding: 48px 52px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  }
+
+  // ── Brand ─────────────────────────────────────────
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__brand-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: $accent-red;
+    flex-shrink: 0;
+  }
+
+  &__brand-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: -0.2px;
+
+    span {
+      color: $accent-red;
+       font-weight: 600;
+       font-size: 15px;
+    }
+  }
+
+  // ── Hero block ────────────────────────────────────
+  &__hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 0;
+  }
+
+  &__headline {
+    font-size: 52px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    margin: 0 0 20px;
+
+    em {
+      color: $accent-red;
+      font-style: italic;
+    }
+  }
+
+  &__sub {
+    font-size: 13.5px;
+    color: $text-muted;
+    line-height: 1.65;
+    max-width: 360px;
+    margin: 0 0 36px;
+  }
+
+  // ── Stats row ─────────────────────────────────────
+  &__stats {
+    display: flex;
+    align-items: stretch;
+  }
+
+  &__stat {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 24px 14px 0;
+    margin-right: 24px;
+    border-right: 1px solid $border;
+
+    &:last-child {
+      border-right: none;
+      margin-right: 0;
+    }
+  }
+
+  &__stat-num {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+
+  &__stat-label {
+    font-size: 11px;
+    color: $text-faint;
+    margin-top: 3px;
+  }
+
+  // ── Feature list ──────────────────────────────────
+  &__features {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  &__feature-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: $bg-inset;
+    border: 1px solid $border;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    svg {
+      width: 15px;
+      height: 15px;
+      stroke: $accent-red;
+    }
+  }
+
+  &__feature-text {
+    strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: $text-primary;
+      margin-bottom: 2px;
+    }
+
+    span {
+      font-size: 11.5px;
+      color: $text-faint;
+      line-height: 1.5;
+    }
+  }
+
+  // ── Right panel ───────────────────────────────────
+  &__right {
+    background: $bg-wrapper;
+    border-left: 1px solid $border;
+    padding: 44px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  // ── Form header ───────────────────────────────────
+  &__form-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  &__form-line {
+    width: 24px;
+    height: 2px;
+    background: $accent-red;
+    border-radius: 1px;
+  }
+
+  &__form-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $text-faint;
+  }
+
+  &__form-title {
+    font-size: 30px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    margin: 0 0 8px;
+  }
+
+  &__form-desc {
+    font-size: 12.5px;
+    color: $text-muted;
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  // ── Form ──────────────────────────────────────────
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: $text-muted;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  &__input-wrap {
+    position: relative;
+
+    svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      stroke: $text-dimmer;
+      pointer-events: none;
+      transition: stroke 0.18s;
+    }
+
+    input {
+      width: 100%;
+      background: $bg-page;
+      border: 1px solid $border;
+      border-radius: 8px;
+      padding: 11px 14px 11px 38px;
+      color: $text-primary;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.18s;
+
+      &::placeholder { color: $text-dimmer; }
+
+      &:focus {
+        border-color: $accent-red;
+
+        & + svg,
+        ~ svg { stroke: $accent-red; }
+      }
+    }
+
+    &:focus-within svg { stroke: $accent-red; }
+  }
+
+  &__forgot {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -4px;
+
+    a {
+      font-size: 11.5px;
+      color: $accent-blue;
+      text-decoration: none;
+      transition: color 0.15s;
+
+      &:hover { color: lighten($accent-blue, 12%); }
+    }
+  }
+
+  &__submit {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px;
+    background: $accent-red;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.18s, transform 0.12s, box-shadow 0.2s;
+    box-shadow: 0 4px 18px rgba($accent-red, 0.3);
+
+    svg {
+      width: 14px;
+      height: 14px;
+      stroke: #fff;
+    }
+
+    &:hover {
+      background: darken($accent-red, 8%);
+      box-shadow: 0 6px 22px rgba($accent-red, 0.42);
+    }
+
+    &:active { transform: scale(0.97); }
+  }
+
+  &__divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__divider-line {
+    flex: 1;
+    height: 1px;
+    background: $border;
+  }
+
+  .login__divider > span:not(.login__divider-line) {
+    font-size: 11px;
+    color: $text-dimmer;
+  }
+
+  &__register {
+    text-align: center;
+    font-size: 12.5px;
+    color: $text-faint;
+    margin: 0;
+
+    a {
+      color: $accent-blue;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s;
+
+      &:hover { color: lighten($accent-blue, 12%); }
+    }
+  }
+}
+
+// ── Responsive ────────────────────────────────────────
+@media (max-width: 900px) {
+  .login {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+
+    &__left {
+      padding: 32px 24px;
+      gap: 32px;
+    }
+
+    &__headline { font-size: 36px; }
+
+    &__right {
+      border-left: none;
+      border-top: 1px solid $border;
+      padding: 32px 24px;
+    }
+
+    &__stats {
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    &__stat {
+      border-right: none;
+      border-bottom: 1px solid $border;
+      padding: 0 0 12px;
+      margin-right: 0;
+    }
+  }
+}

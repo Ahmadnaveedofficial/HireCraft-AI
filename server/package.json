@@ -1,0 +1,34 @@
+{
+  "name": "gen",
+  "version": "1.0.0",
+  "description": "generative ai base full stack project ",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "server": "nodemon -r dotenv/config --experimental-json-modules src/server.js"
+  },
+  "keywords": [
+    "gen"
+  ],
+  "author": "Muhammad Ahmad Naveed",
+  "license": "ISC",
+  "dependencies": {
+    "@google/genai": "^2.2.0",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.4.1",
+    "multer": "^2.1.1",
+    "pdf-parse": "^1.1.1",
+    "pdfjs-dist": "^5.7.284",
+    "puppeteer": "^25.1.0",
+    "zod": "^4.4.3",
+    "zod-to-json-schema": "^3.25.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
